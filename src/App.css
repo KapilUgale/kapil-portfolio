@@ -1,0 +1,378 @@
+
+@import "tailwindcss";
+
+/* =====================================
+   GLOBAL PORTFOLIO BACKGROUND
+===================================== */
+
+:root {
+  font-family: "Space Grotesk", sans-serif;
+  color: #f5f3ff;
+  background: #0d0b16;
+  font-synthesis: none;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 90px;
+  background: #0d0b16;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #0d0b16;
+}
+
+/* Main continuous background */
+
+.portfolio-background {
+  background:
+    linear-gradient(
+      135deg,
+      #0d0b16 0%,
+      #11101e 45%,
+      #0c1020 100%
+    );
+  isolation: isolate;
+  min-height: 100vh;
+}
+
+/* Global background lighting */
+
+.global-background-effects {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Purple ambient glow */
+
+.global-purple-glow {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  top: 5%;
+  left: -250px;
+  border-radius: 50%;
+  background: rgba(109, 40, 217, 0.13);
+  filter: blur(160px);
+  animation: ambientPulse 8s ease-in-out infinite alternate;
+}
+
+/* Blue ambient glow */
+
+.global-blue-glow {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  top: 45%;
+  right: -250px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.10);
+  filter: blur(160px);
+  animation: ambientPulse 9s ease-in-out infinite alternate;
+}
+
+/* =====================================
+   TYPOGRAPHY
+===================================== */
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+.mono {
+  font-family: "DM Mono", monospace;
+}
+
+/* =====================================
+   GRADIENT TEXT
+===================================== */
+
+.gradient-text {
+  background: linear-gradient(
+    110deg,
+    #ffffff 5%,
+    #b69aff 45%,
+    #60a5fa 90%
+  );
+
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+
+  animation: gradientFlow 5s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% center;
+  }
+
+  50% {
+    background-position: 100% center;
+  }
+
+  100% {
+    background-position: 0% center;
+  }
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes floating {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+.ambient-glow {
+  animation: ambientPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes ambientPulse {
+  from {
+    opacity: 0.3;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+/* =====================================
+   GLASS EFFECT
+===================================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+/* =====================================
+   GRID BACKGROUND
+===================================== */
+
+.grid-bg {
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 60px 60px;
+}
+
+/* =====================================
+   SECTION LAYOUT
+===================================== */
+
+.section-wrap {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* =====================================
+   GLOW EFFECT
+===================================== */
+
+.glow {
+  box-shadow: 0 0 60px rgba(139, 92, 246, 0.16);
+}
+
+/* =====================================
+   PROJECT CARD
+===================================== */
+
+.project-card {
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(167, 139, 250, 0.5);
+}
+
+/* =====================================
+   TEXT SELECTION
+===================================== */
+
+::selection {
+  color: white;
+  background: #7c3aed;
+}
+
+/* =====================================
+   CUSTOM CURSOR
+===================================== */
+
+@media (pointer: fine) {
+  body,
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+/* =====================================
+   RESPONSIVE BACKGROUND
+===================================== */
+
+@media (max-width: 768px) {
+  .global-purple-glow {
+    width: 400px;
+    height: 400px;
+    filter: blur(120px);
+  }
+
+  .global-blue-glow {
+    width: 400px;
+    height: 400px;
+    filter: blur(120px);
+  }
+}
+
+/* =====================================
+   REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* =====================================
+   LIGHT THEME
+===================================== */
+
+.light-theme body {
+  background: #f5f3ff;
+  color: #171329;
+}
+
+.light-theme .portfolio-background {
+  background: linear-gradient(
+    135deg,
+    #faf9ff,
+    #f0efff,
+    #eff6ff
+  );
+  color: #171329;
+}
+
+.light-theme .glass {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(100, 70, 160, 0.14);
+  backdrop-filter: blur(16px);
+}
+
+.light-theme .text-white {
+  color: #171329;
+}
+
+.light-theme .text-white\/85,
+.light-theme .text-white\/80,
+.light-theme .text-white\/70,
+.light-theme .text-white\/65,
+.light-theme .text-white\/60,
+.light-theme .text-white\/55,
+.light-theme .text-white\/50,
+.light-theme .text-white\/45,
+.light-theme .text-white\/40 {
+  color: #51496a;
+}
+
+.light-theme .border-white\/10,
+.light-theme .border-white\/\[0\.06\] {
+  border-color: rgba(100, 70, 160, 0.15);
+}
+
+.light-theme .bg-white\/\[0\.035\],
+.light-theme .bg-white\/\[0\.025\],
+.light-theme .bg-white\/5 {
+  background-color: rgba(100, 70, 160, 0.06);
+}
+
+/* Keep dark overlays and chatbot readable */
+.chatbot-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 139, 250, 0.4) transparent;
+}
+
+.chatbot-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chatbot-scroll::-webkit-scrollbar-thumb {
+  background: rgba(167, 139, 250, 0.4);
+  border-radius: 10px;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+.typing-cursor {
+  color: #a78bfa;
+  animation: cursorBlink 0.8s infinite;
+}
+
+@keyframes cursorBlink {
+  50% {
+    opacity: 0;
+  }
+}

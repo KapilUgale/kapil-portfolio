@@ -1,0 +1,137 @@
+
+
+@import "tailwindcss";
+
+
+/* Animated gradient text */
+.gradient-text {
+  background-size: 200% auto;
+  animation: gradientFlow 5s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+/* Floating animation */
+@keyframes floating {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* Ambient glowing background */
+.ambient-glow {
+  animation: ambientPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes ambientPulse {
+  from { opacity: .3; transform: scale(.9); }
+  to { opacity: .8; transform: scale(1.1); }
+}
+
+/* Interactive card effect */
+.project-card {
+  transition: transform .4s ease, border-color .4s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(167, 139, 250, .5);
+}
+
+
+:root {
+  font-family: "Space Grotesk", sans-serif;
+  color: #f5f3ff;
+  background: #08080d;
+  font-synthesis: none;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #08080d;
+}
+
+::selection {
+  background: #a78bfa;
+  color: #08080d;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+.mono {
+  font-family: "DM Mono", monospace;
+}
+
+.gradient-text {
+  background: linear-gradient(110deg, #fff 5%, #b69aff 45%, #60a5fa 90%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.glow {
+  box-shadow: 0 0 60px rgba(139, 92, 246, .16);
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.section-wrap {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.glass {
+  background: rgba(255,255,255,.035);
+  border: 1px solid rgba(255,255,255,.09);
+  backdrop-filter: blur(16px);
+}
+
+::selection {
+  color: white;
+  background: #7c3aed;
+}
+
+@media (pointer: fine) {
+  body, a, button {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
