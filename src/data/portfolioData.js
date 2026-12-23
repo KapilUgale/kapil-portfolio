@@ -13,6 +13,8 @@ export const portfolioData = {
 
   linkedin: "https://www.linkedin.com/in/kapil-ugale/",
 
+  twitter: "https://x.com/KapilUgale45",
+
   skills: [
     "Python",
     "Java",

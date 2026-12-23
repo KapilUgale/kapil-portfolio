@@ -7,18 +7,29 @@ export default function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    let frame = 0;
+
     const handleScroll = () => {
-      setVisible(window.scrollY > 400);
+      if (frame) return;
+
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const shouldShow = window.scrollY > 400;
+        setVisible((current) =>
+          current === shouldShow ? current : shouldShow
+        );
+      });
     };
 
     window.addEventListener("scroll", handleScroll, {
-      passive: true
+      passive: true,
     });
 
     handleScroll();
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
+      window.cancelAnimationFrame(frame);
     };
   }, []);
 

@@ -1,5 +1,6 @@
 
 import { useRef } from "react";
+import { ExternalLink } from "lucide-react";
 import {
   motion,
   useScroll,
@@ -130,8 +131,7 @@ export default function Hero() {
             transition={{ delay: 0.35 }}
             className="mt-8 text-lg md:text-xl text-white/55 max-w-lg leading-relaxed"
           >
-            I build digital experiences that combine thoughtful design,
-            powerful engineering and meaningful interactions.
+           Computer Engineering graduate passionate about building full-stack applications and practical AI-powered solutions. Interested in developing scalable applications, integrating APIs and solving real-world problems through technology.
           </motion.p>
 
           {/* MAIN BUTTONS */}
@@ -142,7 +142,7 @@ export default function Hero() {
               href="#projects"
               className="rounded-full bg-violet-500 hover:bg-violet-400 px-7 py-4 font-semibold flex items-center gap-2 transition"
             >
-              Explore my work
+              View Projects
               <ArrowUpRight />
             </a>
 
@@ -150,7 +150,7 @@ export default function Hero() {
               href="#contact"
               className="rounded-full border border-white/15 hover:border-violet-400 px-7 py-4 transition"
             >
-              Contact me
+              Get in Touch
             </a>
 
             {/* RESUME DOWNLOAD BUTTON */}
@@ -179,7 +179,7 @@ export default function Hero() {
             {/* GitHub */}
 
             <a
-              href="https://github.com/YOUR_GITHUB_USERNAME"
+              href="https://github.com/KapilUgale"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
@@ -193,7 +193,7 @@ export default function Hero() {
             {/* LinkedIn */}
 
             <a
-              href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME/"
+              href="https://www.linkedin.com/in/kapil-ugale/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
@@ -215,6 +215,26 @@ export default function Hero() {
             >
               <EmailIcon />
             </a>
+
+            <a
+  href="https://x.com/KapilUgale45"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="X"
+  title="Follow me on X"
+  className="text-white/45 hover:text-violet-400
+  hover:-translate-y-1 transition-all duration-300"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+  >
+    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.847h-7.406l-5.8-7.584-6.636 7.584H.474l8.6-9.83L0 1.153h7.594l5.243 6.932zm-1.292 19.49h2.039L6.486 3.245H4.298z" />
+  </svg>
+</a>
 
             <span className="w-px h-5 bg-white/15" />
 

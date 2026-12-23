@@ -23,32 +23,44 @@ export default function Navbar() {
 
   // Navbar scroll effect
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+    const sections = links
+      .map((link) => document.getElementById(link.toLowerCase()))
+      .filter(Boolean);
+    let frame = 0;
 
-      const sections = links.map((link) =>
-        document.getElementById(link.toLowerCase())
+    const update = () => {
+      frame = 0;
+      const nextScrolled = window.scrollY > 30;
+      setScrolled((current) =>
+        current === nextScrolled ? current : nextScrolled
       );
-
       let current = "";
 
       sections.forEach((section) => {
-        if (section && window.scrollY >= section.offsetTop - 160) {
+        if (section.getBoundingClientRect().top <= 160) {
           current = section.id;
         }
       });
 
-      setActive(current);
+      setActive((activeSection) =>
+        activeSection === current ? activeSection : current
+      );
     };
 
-    window.addEventListener("scroll", handleScroll, {
-      passive: true,
-    });
+    const scheduleUpdate = () => {
+      if (!frame) {
+        frame = window.requestAnimationFrame(update);
+      }
+    };
 
-    handleScroll();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    scheduleUpdate();
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.cancelAnimationFrame(frame);
     };
   }, []);
 

@@ -222,11 +222,11 @@ export default function About() {
 
                   <p className="text-white/85 text-sm
                     font-medium mt-2">
-                    Computer Engineering
+                    B.E. Computer Engineering
                   </p>
 
                   <p className="text-white/35 text-xs mt-1">
-                    Graduate
+                    2023-2026. University of Mumbai
                   </p>
                 </div>
 
@@ -242,7 +242,7 @@ export default function About() {
                   </p>
 
                   <p className="text-white/35 text-xs mt-1">
-                    Software Development
+                    Scalable, useful applications
                   </p>
                 </div>
 

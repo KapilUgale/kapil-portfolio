@@ -58,7 +58,7 @@ export default function Projects() {
 
       <div className="flex flex-wrap justify-between items-end gap-5 mt-6">
         <h2 className="text-4xl md:text-6xl font-bold">
-          Things I've <span className="gradient-text">built.</span>
+          Project's I've <span className="gradient-text">built.</span>
         </h2>
 
         <span className="text-white/35 text-sm">
