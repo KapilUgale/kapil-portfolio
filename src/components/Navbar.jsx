@@ -13,6 +13,7 @@ const links = [
   "Skills",
   "Projects",
   "Experience",
+  "Certifications",
   "Contact",
 ];
 

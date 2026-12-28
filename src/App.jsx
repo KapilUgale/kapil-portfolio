@@ -8,6 +8,7 @@ import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
+import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 
@@ -42,7 +43,7 @@ export default function App() {
 
     let frame;
 
-    const raf = (time) => {
+    const raf = (time) => { 
       lenis.raf(time);
       frame = requestAnimationFrame(raf);
     };
@@ -65,12 +66,14 @@ export default function App() {
       <Cursor />
 
       <div className="portfolio-background min-h-screen text-white relative">
+
         <div className="global-background-effects">
           <div className="global-purple-glow" />
           <div className="global-blue-glow" />
         </div>
 
         <div className="relative z-10">
+
           <Navbar />
 
           <main>
@@ -79,10 +82,12 @@ export default function App() {
             <Skills />
             <Projects />
             <Experience />
+            <Certifications />
             <Contact />
           </main>
 
           <Footer />
+
         </div>
       </div>
 
